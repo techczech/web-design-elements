@@ -38,10 +38,11 @@ Behaviour lives in `kit/`: small copy-in modules (TypeScript and CSS, no depende
 | 15 | Saved list and notes | The reader can save any record or page, add a note to it, see the list on a `/saved/` page reached from a visible header link with a count, and export it as Markdown (for a person or an agent) and JSON (to move it); kept in the browser only, nothing sent; still works for the page when storage is blocked, and says so. `b` bookmarks the open record, `s` opens the saved list. | `kit/saved.ts` |
 | 17 | Reading features inside a long text | Highlights, read-aloud and resume come only from the dedicated reader component; a site does not rebuild them. | — |
 | 16 | Citable pages | Every page saves as one correct item in Zotero: `citation_*` and `DC.*` tags with `DC.type` set (`webpage` by default), `og:site_name`, a visible "Cite this page" block; **no COinS** (it outranks the page's tags and turns a page with references into a pick-list). | `citation.md`, `kit/citation.ts`, `kit/citation.py` |
+| 18 | Visitor numbers | Basic counts only, through Cloudflare Web Analytics (cookieless, no consent banner). On a Cloudflare-proxied domain the edge injects the beacon: add no snippet and no other analytics. A Content-Security-Policy must allow it: `script-src` adds `https://static.cloudflareinsights.com`, `connect-src` (if set) adds `'self' https://cloudflareinsights.com`. A site not served through Cloudflare (GitHub Pages) carries the manual beacon snippet instead. | — |
 
 ## How to use it
 
-- **New site:** elements 1–9, 11–13 and 16 are unconditional; 10 and 15 when the site has lists or records (a collection, gallery or catalogue); 14 for archives; 17 for books. Copy the kit modules the site needs (`kit/README.md`).
+- **New site:** elements 1–9, 11–13, 16 and 18 are unconditional; 10 and 15 when the site has lists or records (a collection, gallery or catalogue); 14 for archives; 17 for books. Copy the kit modules the site needs (`kit/README.md`).
 - **Existing site:** adopt an element fully when its surface is next touched. No retrofit sweep unless the owner asks for one; keep per-site status in the project's notes (`references/local.md` where present).
 - **Design round:** directions are drawn inside this frame. A direction that drops the `?` sheet, invents another search chord or ships a browser-default dialog is out of bounds unless the project deliberately changes the rule. Look and layout: § Before the owner sees a site.
 - **Kit changes:** change the kit here first, bump the module's `v<n>` header, then copy into sites. A site that needs different behaviour wraps the kit module in its own file; it does not edit the copy.
@@ -89,6 +90,7 @@ Walk the table: met, not applicable (with reason) or failing. A failing uncondit
 8. Citation: `node kit/check-citation.mjs` on the live home page and one page of each type passes (`references/citation.md` § Check).
 9. § Before the owner sees a site: `check-look.mjs` passes on one page of each type and the screenshot review is of this build.
 10. `app-design-elements/references/ui-smells.md` walked on one page of each type; each smell removed or kept with a recorded reason.
+11. Visitor numbers: the live home page, fetched as a browser (`curl --compressed` with a browser user agent), contains `cloudflareinsights`, and its CSP (header or meta) names `static.cloudflareinsights.com` or sets none.
 
 ## Relation to other skills
 
